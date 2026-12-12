@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zano Tip Jar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:linear-gradient(160deg,#0c0a1d,#1a1235);color:#f3f4f6;font-family:system-ui;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.jar{background:#1e1b3a;border-radius:24px;padding:32px;max-width:380px;width:100%;text-align:center;border:1px solid #3b2f6b;box-shadow:0 20px 60px rgba(0,0,0,0.4)}
+h1{color:#c4b5fd;margin-bottom:8px}
+.sub{color:#a5b4fc;margin-bottom:24px;font-size:14px}
+input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #4c1d95;background:#0f0c24;color:#fff;font-size:15px;text-align:center}
+button{width:100%;padding:14px;background:#8b5cf6;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:600;margin-top:8px;cursor:pointer}
+#qr{margin:20px auto;display:none}
+.link{background:#0f0c24;padding:12px;border-radius:10px;word-break:break-all;font-size:12px;margin-top:12px;display:none}
+</style>
+</head>
+<body>
+<div class="jar">
+  <h1>Buy me a Zano</h1>
+  <p class="sub">Your personal tip jar</p>
+  <input id="addr" placeholder="Your address or @alias">
+  <input id="name" placeholder="Your name (optional)">
+  <button onclick="create()">Create Tip Jar</button>
+  <div id="qr"></div>
+  <div class="link" id="link"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+function create(){
+  const addr = document.getElementById('addr').value.trim();
+  if(!addr) return;
+  const uri = 'zano:action=send&address=' + encodeURIComponent(addr.replace(/^@/,''));
+  document.getElementById('link').textContent = uri;
+  document.getElementById('link').style.display = 'block';
+  document.getElementById('qr').style.display = 'block';
+  document.getElementById('qr').innerHTML = '';
+  new QRCode(document.getElementById('qr'), {text: uri, width: 180, height: 180});
+}
+</script>
+</body>
+</html>
